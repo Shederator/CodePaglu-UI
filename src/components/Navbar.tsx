@@ -1,0 +1,126 @@
+import { useState } from "react"
+import { Link, useLocation } from "react-router-dom"
+import { motion } from "framer-motion"
+import {
+  Home,
+  LayoutDashboard,
+  Search,
+  FileText,
+  Upload,
+  Clock,
+  Shield,
+  Settings,
+  Menu,
+  X,
+  Moon,
+  Sun,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { useTheme } from "next-themes"
+import { cn } from "@/lib/utils"
+
+const navItems = [
+  { path: "/", label: "Home", icon: Home },
+  { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { path: "/search", label: "Search", icon: Search },
+  { path: "/problems", label: "Problems", icon: FileText },
+  { path: "/upload", label: "Upload", icon: Upload },
+  { path: "/pending", label: "Pending", icon: Clock },
+  { path: "/audit", label: "Audit", icon: Shield },
+  { path: "/settings", label: "Settings", icon: Settings },
+]
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false)
+  const location = useLocation()
+  const { theme, setTheme } = useTheme()
+
+  return (
+    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto px-4">
+        <div className="flex h-16 items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-sm">EMR</span>
+            </div>
+            <span className="font-semibold text-lg">Dual-Coding</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-1">
+            {navItems.map((item) => {
+              const Icon = item.icon
+              const isActive = location.pathname === item.path
+
+              return (
+                <Link key={item.path} to={item.path}>
+                  <Button
+                    variant={isActive ? "secondary" : "ghost"}
+                    size="sm"
+                    className={cn("flex items-center space-x-2 relative", isActive && "bg-secondary")}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.div
+                        className="absolute inset-0 bg-secondary rounded-md -z-10"
+                        layoutId="navbar-active"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      />
+                    )}
+                  </Button>
+                </Link>
+              )
+            })}
+          </div>
+
+          {/* Theme Toggle & Mobile Menu */}
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="h-9 w-9 p-0"
+            >
+              <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="sr-only">Toggle theme</span>
+            </Button>
+
+            {/* Mobile Menu Button */}
+            <Button variant="ghost" size="sm" className="md:hidden h-9 w-9 p-0" onClick={() => setIsOpen(!isOpen)}>
+              {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden border-t py-4"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => {
+                const Icon = item.icon
+                const isActive = location.pathname === item.path
+
+                return (
+                  <Link key={item.path} to={item.path} onClick={() => setIsOpen(false)}>
+                    <Button variant={isActive ? "secondary" : "ghost"} className="w-full justify-start space-x-2">
+                      <Icon className="h-4 w-4" />
+                      <span>{item.label}</span>
+                    </Button>
+                  </Link>
+                )
+              })}
+            </div>
+          </motion.div>
+        )}
+      </div>
+    </nav>
+  )
+}
