@@ -86,13 +86,13 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 0;
     background:
-      radial-gradient(900px 500px at 0% 0%, hsl(var(--primary) / 0.18), transparent 60%),
-      radial-gradient(900px 550px at 100% 0%, hsl(var(--secondary) / 0.16), transparent 60%),
-      radial-gradient(800px 500px at 0% 100%, hsl(var(--accent) / 0.14), transparent 60%),
-      radial-gradient(900px 550px at 100% 100%, hsl(var(--info) / 0.14), transparent 60%),
-      linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / 0.4));
-    filter: saturate(115%);
+      radial-gradient(900px 500px at 0% 0%, hsl(var(--primary) / 0.225), transparent 60%),
+      radial-gradient(900px 550px at 100% 0%, hsl(var(--secondary) / 0.20), transparent 60%),
+      radial-gradient(800px 500px at 0% 100%, hsl(var(--accent) / 0.175), transparent 60%),
+      radial-gradient(900px 550px at 100% 100%, hsl(var(--info) / 0.175), transparent 60%),
+      linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / 0.5));
     transform: translate3d(calc(var(--mx) * -20px), calc(var(--my) * -20px), 0) scale(1.02);
     will-change: transform;
   }
@@ -102,9 +102,10 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 0;
     background-image:
-      linear-gradient(to right, hsl(var(--foreground) / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, hsl(var(--foreground) / 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.075) 1px, transparent 1px);
     background-size: 64px 64px;
     background-position: calc(50% + (var(--mx) * 8px)) calc(50% + (var(--my) * 8px));
     mask-image: radial-gradient(120% 80% at 50% 20%, black 40%, transparent 75%);
@@ -118,9 +119,10 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 0;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.03'/></svg>");
     background-size: 140px 140px;
-    mix-blend-mode: overlay;
+    opacity: 1;
   }
 
   /* Root container for parallax with sensible defaults */
@@ -128,13 +130,151 @@
     --mx: 0;
     --my: 0;
   }
+
+  /* App-wide subtle background: lighter than hero, fixed across pages */
+  .app-aurora {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(1100px 600px at 0% 0%, hsl(var(--primary) / 0.12), transparent 60%),
+      radial-gradient(1100px 650px at 100% 0%, hsl(var(--secondary) / 0.11), transparent 60%),
+      radial-gradient(1000px 600px at 0% 100%, hsl(var(--accent) / 0.09), transparent 60%),
+      radial-gradient(1100px 650px at 100% 100%, hsl(var(--info) / 0.09), transparent 60%),
+      linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / 0.25));
+    animation: appAuroraDrift 40s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .app-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(130% 100% at 50% 30%, black 35%, transparent 80%);
+    -webkit-mask-image: radial-gradient(130% 100% at 50% 30%, black 35%, transparent 80%);
+    animation: appGridDrift 24s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .app-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.02'/></svg>");
+    background-size: 140px 140px;
+    opacity: 1;
+  }
+
+  /* Distinct page (non-hero) background theme */
+  .page-aurora {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(1000px 600px at 10% -10%, hsl(var(--primary) / 0.11), transparent 60%),
+      radial-gradient(1000px 650px at 90% 110%, hsl(var(--secondary) / 0.10), transparent 60%),
+      radial-gradient(900px 550px at -10% 80%, hsl(var(--accent) / 0.08), transparent 60%),
+      linear-gradient(135deg, hsl(var(--background)), hsl(var(--muted) / 0.22));
+    animation: pageAuroraDrift 48s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .page-dots {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(130% 100% at 50% 20%, black 35%, transparent 80%);
+    -webkit-mask-image: radial-gradient(130% 100% at 50% 20%, black 35%, transparent 80%);
+    animation: pageDotsDrift 30s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .page-noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.018'/></svg>");
+    background-size: 140px 140px;
+    opacity: 1;
+  }
+
+  /* Light theme tuning: increase visibility against bright backgrounds */
+  .light .hero-aurora {
+    background:
+      radial-gradient(900px 500px at 0% 0%, hsl(var(--primary) / 0.28), transparent 60%),
+      radial-gradient(900px 550px at 100% 0%, hsl(var(--secondary) / 0.25), transparent 60%),
+      radial-gradient(800px 500px at 0% 100%, hsl(var(--accent) / 0.22), transparent 60%),
+      radial-gradient(900px 550px at 100% 100%, hsl(var(--info) / 0.22), transparent 60%),
+      linear-gradient(to bottom, hsl(var(--background)), hsl(var(--muted) / 0.6));
+  }
+
+  .light .hero-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.10) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.10) 1px, transparent 1px);
+  }
+
+  .light .page-aurora {
+    background:
+      radial-gradient(1000px 600px at 10% -10%, hsl(var(--primary) / 0.16), transparent 60%),
+      radial-gradient(1000px 650px at 90% 110%, hsl(var(--secondary) / 0.14), transparent 60%),
+      radial-gradient(900px 550px at -10% 80%, hsl(var(--accent) / 0.12), transparent 60%),
+      linear-gradient(135deg, hsl(var(--background)), hsl(var(--muted) / 0.30));
+  }
+
+  .light .page-dots {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1.6px);
+    background-size: 20px 20px;
+  }
+}
+
+@keyframes appGridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4px, -6px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes appAuroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1.01); }
+  50% { transform: translate3d(-8px, 6px, 0) scale(1.015); }
+  100% { transform: translate3d(0, 0, 0) scale(1.01); }
+}
+
+@keyframes pageDotsDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-5px, 4px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pageAuroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1.005); }
+  50% { transform: translate3d(7px, -5px, 0) scale(1.01); }
+  100% { transform: translate3d(0, 0, 0) scale(1.005); }
 }
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .hero-aurora,
   .hero-grid,
-  .hero-noise {
+  .hero-noise,
+  .app-aurora,
+  .app-grid,
+  .app-noise,
+  .page-aurora,
+  .page-dots,
+  .page-noise {
     transform: none !important;
     animation: none !important;
   }
