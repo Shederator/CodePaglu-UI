@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -24,6 +24,7 @@ export default function Landing() {
   const [demoStep, setDemoStep] = useState(0)
   const [showResult, setShowResult] = useState(false)
   const [showAdded, setShowAdded] = useState(false)
+  const heroRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -46,10 +47,61 @@ export default function Landing() {
     return () => clearTimeout(timer)
   }, [demoStep, showResult, showAdded])
 
+  // Cursor-follow parallax for hero background
+  useEffect(() => {
+    const root = heroRef.current
+    if (!root) return
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    let rafId = 0
+    let targetX = 0
+    let targetY = 0
+    let currentX = 0
+    let currentY = 0
+
+    const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = root.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+      const nx = (e.clientX - cx) / (rect.width / 2)
+      const ny = (e.clientY - cy) / (rect.height / 2)
+      targetX = clamp(nx, -1, 1)
+      targetY = clamp(ny, -1, 1)
+    }
+
+    const handleLeave = () => {
+      targetX = 0
+      targetY = 0
+    }
+
+    const tick = () => {
+      // Smoothly interpolate toward target
+      currentX += (targetX - currentX) * 0.08
+      currentY += (targetY - currentY) * 0.08
+      root.style.setProperty('--mx', currentX.toFixed(4))
+      root.style.setProperty('--my', currentY.toFixed(4))
+      rafId = requestAnimationFrame(tick)
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    root.addEventListener('pointerleave', handleLeave, { passive: true })
+    rafId = requestAnimationFrame(tick)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('pointermove', handlePointerMove)
+      root.removeEventListener('pointerleave', handleLeave)
+    }
+  }, [])
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/20 py-20 md:py-32">
+      <section ref={heroRef} className="relative parallax-root overflow-hidden bg-gradient-to-b from-background to-muted/20 py-20 md:py-32">
         <div className="hero-aurora" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-noise" aria-hidden="true" />
