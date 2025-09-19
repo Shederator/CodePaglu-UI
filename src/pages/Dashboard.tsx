@@ -3,25 +3,13 @@ import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  BarChart,
-  Bar,
-} from "recharts"
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts"
 import { Database, GitBranch, Clock, Upload, RefreshCw, Send as Sync, FileText, AlertCircle } from "lucide-react"
+import ApiHealthWidget from "@/components/ApiHealthWidget"
 import AnimatedKPI from "@/components/AnimatedKPI"
 import GraphCard from "@/components/GraphCard"
 import { getAdminStatus, triggerWhoSync, triggerNamasteIngest } from "@/lib/api"
-import { mockMorbidityTrends, mockMappingQuality, mockTopCategories, mockRecentUploads } from "@/lib/mock-data"
+import { mockMorbidityTrends, mockMappingQualityTrend, mockRecentUploads } from "@/lib/mock-data"
 import { useToast } from "@/hooks/use-toast"
 
 interface AdminStatus {
@@ -229,65 +217,55 @@ export default function Dashboard() {
             </GraphCard>
           </motion.div>
 
-          {/* Mapping Quality */}
+          {/* Mapping Quality - Stacked Area */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <GraphCard title="Mapping Quality Distribution">
+            <GraphCard title="Mapping Quality Trend">
               <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                  <Pie
-                    data={mockMappingQuality}
-                    cx="50%"
-                    cy="50%"
-                    labelLine={false}
-                    label={(props: any) => `${props.name} ${(props.percent * 100).toFixed(0)}%`}
-                    outerRadius={80}
-                    fill="#8884d8"
-                    dataKey="value"
-                  >
-                    {mockMappingQuality.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
+                <AreaChart data={mockMappingQualityTrend} stackOffset="expand">
+                  <defs>
+                    <linearGradient id="gradEquivalent" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#22c55e" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#22c55e" stopOpacity={0.05} />
+                    </linearGradient>
+                    <linearGradient id="gradRelated" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.05} />
+                    </linearGradient>
+                    <linearGradient id="gradUncertain" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.05} />
+                    </linearGradient>
+                    <linearGradient id="gradUnmapped" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#ef4444" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#ef4444" stopOpacity={0.05} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="date" tickFormatter={(v) => new Date(v).toLocaleDateString()} />
+                  <YAxis tickFormatter={(v) => `${Math.round(v * 100)}%`} />
+                  <Tooltip formatter={(value: any) => [`${Math.round(value * 100)}%`, ""]} labelFormatter={(v) => new Date(v as string).toLocaleDateString()} />
+                  <Area type="monotone" dataKey="equivalent" stackId="1" stroke="#22c55e" fill="url(#gradEquivalent)" />
+                  <Area type="monotone" dataKey="related" stackId="1" stroke="#06b6d4" fill="url(#gradRelated)" />
+                  <Area type="monotone" dataKey="uncertain" stackId="1" stroke="#f59e0b" fill="url(#gradUncertain)" />
+                  <Area type="monotone" dataKey="unmapped" stackId="1" stroke="#ef4444" fill="url(#gradUnmapped)" />
+                </AreaChart>
               </ResponsiveContainer>
             </GraphCard>
           </motion.div>
         </div>
 
-        {/* Bottom Row */}
+        {/* Bottom Row - Modern 3-up */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Top Categories */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="lg:col-span-2"
-          >
-            <GraphCard title="Top NAMASTE Categories">
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={mockTopCategories}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="category" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="hsl(var(--primary))" />
-                </BarChart>
-              </ResponsiveContainer>
-            </GraphCard>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }}>
+            <ApiHealthWidget />
           </motion.div>
 
-          {/* Recent Uploads */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-          >
-            <Card>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.65 }}>
+            <Card className="hover:shadow-lg transition-shadow">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <FileText className="h-5 w-5" />
@@ -322,36 +300,30 @@ export default function Dashboard() {
               </CardContent>
             </Card>
           </motion.div>
-        </div>
 
-        {/* System Status */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-6"
-        >
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <AlertCircle className="h-5 w-5" />
-                <span>System Status</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">NAMASTE Last Ingest:</span>
-                  <Badge variant="outline">{status?.namasteLastIngest || "Loading..."}</Badge>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }}>
+            <Card className="hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <AlertCircle className="h-5 w-5" />
+                  <span>System Status</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 gap-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">NAMASTE Last Ingest</span>
+                    <Badge variant="outline">{status?.namasteLastIngest || "Loading..."}</Badge>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">WHO Last Sync</span>
+                    <Badge variant="outline">{status?.whoLastSync || "Loading..."}</Badge>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">WHO Last Sync:</span>
-                  <Badge variant="outline">{status?.whoLastSync || "Loading..."}</Badge>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
       </motion.div>
     </div>
   )

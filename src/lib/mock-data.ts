@@ -25,6 +25,24 @@ export const mockMappingQuality = [
   { name: "Unmapped", value: 2, color: "#6b7280" },
 ]
 
+export const mockMappingQualityTrend = [
+  { date: "2025-01-01", equivalent: 62, related: 26, uncertain: 9, unmapped: 3 },
+  { date: "2025-01-02", equivalent: 63, related: 25, uncertain: 9, unmapped: 3 },
+  { date: "2025-01-03", equivalent: 61, related: 27, uncertain: 9, unmapped: 3 },
+  { date: "2025-01-04", equivalent: 64, related: 25, uncertain: 8, unmapped: 3 },
+  { date: "2025-01-05", equivalent: 65, related: 24, uncertain: 8, unmapped: 3 },
+  { date: "2025-01-06", equivalent: 66, related: 23, uncertain: 8, unmapped: 3 },
+  { date: "2025-01-07", equivalent: 64, related: 25, uncertain: 8, unmapped: 3 },
+  { date: "2025-01-08", equivalent: 67, related: 23, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-09", equivalent: 66, related: 24, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-10", equivalent: 68, related: 22, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-11", equivalent: 67, related: 23, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-12", equivalent: 69, related: 21, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-13", equivalent: 70, related: 20, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-14", equivalent: 71, related: 19, uncertain: 7, unmapped: 3 },
+  { date: "2025-01-15", equivalent: 72, related: 18, uncertain: 7, unmapped: 3 },
+]
+
 export const mockTopCategories = [
   { category: "Respiratory", count: 234 },
   { category: "Digestive", count: 189 },

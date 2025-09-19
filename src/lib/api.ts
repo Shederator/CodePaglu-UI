@@ -186,3 +186,28 @@ export async function triggerNamasteIngest(): Promise<void> {
   await delay(1500)
   console.log("NAMASTE ingest triggered")
 }
+
+// API Health
+export type ApiStatus = "healthy" | "down"
+
+export interface ApiHealth {
+  status: ApiStatus
+  latencyMs: number
+  checkedAt: string
+}
+
+export async function getApiHealth(): Promise<ApiHealth> {
+  const start = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()
+  // Simulate ping to health endpoint
+  await delay(Math.random() * 200 + 100)
+  const isDown = Math.random() < 0.08
+  const end = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()
+  const baseLatency = end - start
+  const jitter = isDown ? Math.random() * 300 + 200 : Math.random() * 100 + 40
+
+  return {
+    status: isDown ? "down" : "healthy",
+    latencyMs: Math.max(1, Math.round(baseLatency + jitter)),
+    checkedAt: new Date().toISOString(),
+  }
+}
