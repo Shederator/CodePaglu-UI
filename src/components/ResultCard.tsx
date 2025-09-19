@@ -22,19 +22,19 @@ const confidenceConfig = {
   exact: {
     icon: CheckCircle,
     label: "Exact",
-    color: "bg-green-100 text-green-800 border-green-200",
+    color: "bg-success/15 text-success border-success/30",
     description: "Direct equivalent mapping",
   },
   related: {
     icon: AlertTriangle,
     label: "Related",
-    color: "bg-yellow-100 text-yellow-800 border-yellow-200",
+    color: "bg-accent/15 text-accent border-accent/30",
     description: "Closely related concept",
   },
   uncertain: {
     icon: HelpCircle,
     label: "Uncertain",
-    color: "bg-red-100 text-red-800 border-red-200",
+    color: "bg-destructive/15 text-destructive border-destructive/30",
     description: "Requires manual review",
   },
 }

@@ -133,9 +133,9 @@ export default function Pending() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Exact Matches</p>
-                    <p className="text-2xl font-bold text-green-600">{stats.exact}</p>
+                    <p className="text-2xl font-bold text-success">{stats.exact}</p>
                   </div>
-                  <CheckCircle className="h-8 w-8 text-green-600" />
+                  <CheckCircle className="h-8 w-8 text-success" />
                 </div>
               </CardContent>
             </Card>
@@ -147,9 +147,9 @@ export default function Pending() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Related</p>
-                    <p className="text-2xl font-bold text-yellow-600">{stats.related}</p>
+                    <p className="text-2xl font-bold text-accent">{stats.related}</p>
                   </div>
-                  <AlertTriangle className="h-8 w-8 text-yellow-600" />
+                  <AlertTriangle className="h-8 w-8 text-accent" />
                 </div>
               </CardContent>
             </Card>
@@ -161,9 +161,9 @@ export default function Pending() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Uncertain</p>
-                    <p className="text-2xl font-bold text-red-600">{stats.uncertain}</p>
+                    <p className="text-2xl font-bold text-destructive">{stats.uncertain}</p>
                   </div>
-                  <HelpCircle className="h-8 w-8 text-red-600" />
+                  <HelpCircle className="h-8 w-8 text-destructive" />
                 </div>
               </CardContent>
             </Card>

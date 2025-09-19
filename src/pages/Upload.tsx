@@ -84,6 +84,7 @@ export default function Upload() {
           toast({
             title: "Upload Successful! 🎉",
             description: "Encounter data has been successfully uploaded",
+            variant: "success",
           })
         }, 500)
       } else {
@@ -147,11 +148,11 @@ export default function Upload() {
                     <StatusIcon
                       className={`h-5 w-5 ${
                         uploadState === "success"
-                          ? "text-green-600"
+                          ? "text-success"
                           : uploadState === "error"
-                            ? "text-red-600"
+                            ? "text-destructive"
                             : uploadState === "uploading"
-                              ? "text-blue-600"
+                              ? "text-info"
                               : "text-muted-foreground"
                       }`}
                     />
@@ -263,37 +264,37 @@ export default function Upload() {
                           transition={{ delay: 0.2, type: "spring", bounce: 0.5 }}
                         >
                           <div className="relative mb-6">
-                            <CheckCircle className="h-16 w-16 text-green-600 mx-auto" />
+                            <CheckCircle className="h-16 w-16 text-success mx-auto" />
                             <motion.div
                               initial={{ scale: 0, opacity: 0 }}
                               animate={{ scale: 1, opacity: 1 }}
                               transition={{ delay: 0.5 }}
                               className="absolute -top-2 -right-2"
                             >
-                              <Sparkles className="h-6 w-6 text-yellow-500" />
+                              <Sparkles className="h-6 w-6 text-accent" />
                             </motion.div>
                           </div>
                         </motion.div>
 
-                        <h3 className="text-xl font-semibold mb-2 text-green-600">Upload Successful!</h3>
+                        <h3 className="text-xl font-semibold mb-2 text-success">Upload Successful!</h3>
                         <p className="text-muted-foreground mb-6">
                           Your encounter data has been successfully uploaded and processed
                         </p>
 
                         <div className="space-y-4 mb-6">
                           {uploadResult.bundleId && (
-                            <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                            <div className="p-3 bg-success/10 border border-success/30 rounded-lg">
                               <div className="text-sm">
                                 <span className="font-medium">Bundle ID:</span>
-                                <span className="ml-2 font-mono text-green-700">{uploadResult.bundleId}</span>
+                                <span className="ml-2 font-mono text-success">{uploadResult.bundleId}</span>
                               </div>
                             </div>
                           )}
                           {uploadResult.provenanceId && (
-                            <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div className="p-3 bg-info/10 border border-info/30 rounded-lg">
                               <div className="text-sm">
                                 <span className="font-medium">Provenance ID:</span>
-                                <span className="ml-2 font-mono text-blue-700">{uploadResult.provenanceId}</span>
+                                <span className="ml-2 font-mono text-info">{uploadResult.provenanceId}</span>
                               </div>
                             </div>
                           )}
@@ -319,8 +320,8 @@ export default function Upload() {
                         exit={{ opacity: 0, scale: 0.95 }}
                         className="text-center py-12"
                       >
-                        <AlertCircle className="h-16 w-16 text-red-600 mx-auto mb-6" />
-                        <h3 className="text-xl font-semibold mb-2 text-red-600">Upload Failed</h3>
+                        <AlertCircle className="h-16 w-16 text-destructive mx-auto mb-6" />
+                        <h3 className="text-xl font-semibold mb-2 text-destructive">Upload Failed</h3>
                         <p className="text-muted-foreground mb-6">
                           {uploadResult.message || "An error occurred during upload"}
                         </p>
@@ -380,19 +381,19 @@ export default function Upload() {
                 <CardContent>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-success" />
                       <span>End-to-end encryption</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-success" />
                       <span>Audit trail logging</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-success" />
                       <span>FHIR R4 compliance</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-success" />
                       <span>Patient consent verified</span>
                     </div>
                   </div>

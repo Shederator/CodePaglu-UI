@@ -184,28 +184,28 @@ export default function Settings() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-3 bg-muted/50 rounded-lg">
                       <div className="flex items-center space-x-2 mb-1">
-                        <Shield className="h-4 w-4 text-green-600" />
+                        <Shield className="h-4 w-4 text-success" />
                         <span className="text-sm font-medium">Data Encryption</span>
                       </div>
                       <p className="text-xs text-muted-foreground">End-to-end encryption enabled</p>
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg">
                       <div className="flex items-center space-x-2 mb-1">
-                        <Shield className="h-4 w-4 text-green-600" />
+                        <Shield className="h-4 w-4 text-success" />
                         <span className="text-sm font-medium">Audit Logging</span>
                       </div>
                       <p className="text-xs text-muted-foreground">All actions are logged</p>
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg">
                       <div className="flex items-center space-x-2 mb-1">
-                        <Shield className="h-4 w-4 text-green-600" />
+                        <Shield className="h-4 w-4 text-success" />
                         <span className="text-sm font-medium">FHIR Compliance</span>
                       </div>
                       <p className="text-xs text-muted-foreground">FHIR R4 standard compliant</p>
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg">
                       <div className="flex items-center space-x-2 mb-1">
-                        <Shield className="h-4 w-4 text-green-600" />
+                        <Shield className="h-4 w-4 text-success" />
                         <span className="text-sm font-medium">Access Control</span>
                       </div>
                       <p className="text-xs text-muted-foreground">Role-based permissions</p>
@@ -238,7 +238,7 @@ export default function Settings() {
                     </div>
                     <div>
                       <span className="text-muted-foreground">Status:</span>
-                      <Badge variant="outline" className="ml-2 text-green-600">
+                      <Badge variant="outline" className="ml-2 text-success">
                         Online
                       </Badge>
                     </div>

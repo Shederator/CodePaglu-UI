@@ -19,31 +19,31 @@ const actionConfig = {
   encounter_upload: {
     icon: FileText,
     label: "Encounter Upload",
-    color: "bg-blue-100 text-blue-800",
+    color: "bg-info/15 text-info",
     description: "Patient encounter data uploaded",
   },
   mapping_approved: {
     icon: Shield,
     label: "Mapping Approved",
-    color: "bg-green-100 text-green-800",
+    color: "bg-success/15 text-success",
     description: "Terminology mapping approved by curator",
   },
   mapping_rejected: {
     icon: Activity,
     label: "Mapping Rejected",
-    color: "bg-red-100 text-red-800",
+    color: "bg-destructive/15 text-destructive",
     description: "Terminology mapping rejected",
   },
   data_access: {
     icon: User,
     label: "Data Access",
-    color: "bg-purple-100 text-purple-800",
+    color: "bg-secondary/15 text-secondary",
     description: "User accessed patient data",
   },
   system_sync: {
     icon: Activity,
     label: "System Sync",
-    color: "bg-orange-100 text-orange-800",
+    color: "bg-accent/15 text-accent",
     description: "System synchronization performed",
   },
 }

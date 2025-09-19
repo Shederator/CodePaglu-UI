@@ -106,28 +106,28 @@ export default function Dashboard() {
       value: status?.totalConcepts || 0,
       icon: Database,
       description: "NAMASTE concepts",
-      color: "text-blue-600",
+      color: "text-primary",
     },
     {
       title: "Mapped Concepts",
       value: status?.mappedConcepts || 0,
       icon: GitBranch,
       description: "Successfully mapped",
-      color: "text-green-600",
+      color: "text-success",
     },
     {
       title: "Pending Mappings",
       value: status?.pendingMappings || 0,
       icon: Clock,
       description: "Awaiting review",
-      color: "text-orange-600",
+      color: "text-accent",
     },
     {
       title: "Uploads Today",
       value: status?.uploadsToday || 0,
       icon: Upload,
       description: "Encounters uploaded",
-      color: "text-purple-600",
+      color: "text-secondary-foreground",
     },
   ]
 

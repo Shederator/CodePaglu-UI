@@ -277,7 +277,7 @@ export default function ConsentModal({
                 <h3 className="text-lg font-semibold">Privacy & Security Agreement</h3>
                 <div className="p-4 bg-muted/50 rounded-lg">
                   <div className="flex items-start space-x-3">
-                    <Shield className="h-5 w-5 text-blue-500 mt-0.5" />
+                    <Shield className="h-5 w-5 text-info mt-0.5" />
                     <div className="space-y-2 text-sm">
                       <p className="font-medium">Data Protection Commitment</p>
                       <p>Your data will be protected according to healthcare privacy standards:</p>

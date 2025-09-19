@@ -55,9 +55,9 @@ const severityOptions = [
 ]
 
 const confidenceConfig = {
-  exact: { icon: CheckCircle, color: "text-green-600", bg: "bg-green-50" },
-  related: { icon: AlertTriangle, color: "text-yellow-600", bg: "bg-yellow-50" },
-  uncertain: { icon: HelpCircle, color: "text-red-600", bg: "bg-red-50" },
+  exact: { icon: CheckCircle, color: "text-success", bg: "bg-success/15" },
+  related: { icon: AlertTriangle, color: "text-accent", bg: "bg-accent/15" },
+  uncertain: { icon: HelpCircle, color: "text-destructive", bg: "bg-destructive/15" },
 }
 
 export default function ProblemListPanel({ className }: ProblemListPanelProps) {

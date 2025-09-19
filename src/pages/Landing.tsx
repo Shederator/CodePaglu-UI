@@ -141,7 +141,7 @@ export default function Landing() {
                                   {mockResult.icd11[0].code}
                                 </Badge>
                                 <span className="text-sm text-muted-foreground">{mockResult.icd11[0].display}</span>
-                                <Badge className="text-xs bg-green-100 text-green-800">✓ Exact</Badge>
+                                <Badge className="text-xs bg-success/15 text-success">✓ Exact</Badge>
                               </div>
                             </div>
                             <Button size="sm" variant="outline">
@@ -161,7 +161,7 @@ export default function Landing() {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.9 }}
-                        className="flex items-center justify-center space-x-2 text-green-600 py-2"
+                        className="flex items-center justify-center space-x-2 text-success py-2"
                       >
                         <CheckCircle className="h-4 w-4" />
                         <span className="text-sm font-medium">Added to Problem List</span>

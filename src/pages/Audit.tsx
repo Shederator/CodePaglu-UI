@@ -141,9 +141,9 @@ export default function Audit() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Uploads</p>
-                    <p className="text-2xl font-bold text-blue-600">{stats.encounter_upload || 0}</p>
+                    <p className="text-2xl font-bold text-info">{stats.encounter_upload || 0}</p>
                   </div>
-                  <FileText className="h-8 w-8 text-blue-600" />
+                  <FileText className="h-8 w-8 text-info" />
                 </div>
               </CardContent>
             </Card>
@@ -155,9 +155,9 @@ export default function Audit() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Approvals</p>
-                    <p className="text-2xl font-bold text-green-600">{stats.mapping_approved || 0}</p>
+                    <p className="text-2xl font-bold text-success">{stats.mapping_approved || 0}</p>
                   </div>
-                  <Activity className="h-8 w-8 text-green-600" />
+                  <Activity className="h-8 w-8 text-success" />
                 </div>
               </CardContent>
             </Card>

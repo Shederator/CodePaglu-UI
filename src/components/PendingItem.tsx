@@ -29,9 +29,9 @@ interface PendingItemProps {
 }
 
 const confidenceConfig = {
-  exact: { icon: CheckCircle, color: "text-green-600", bg: "bg-green-50" },
-  related: { icon: AlertTriangle, color: "text-yellow-600", bg: "bg-yellow-50" },
-  uncertain: { icon: HelpCircle, color: "text-red-600", bg: "bg-red-50" },
+  exact: { icon: CheckCircle, color: "text-success", bg: "bg-success/15" },
+  related: { icon: AlertTriangle, color: "text-accent", bg: "bg-accent/15" },
+  uncertain: { icon: HelpCircle, color: "text-destructive", bg: "bg-destructive/15" },
 }
 
 export default function PendingItem({ item, onApprove, onReject, className }: PendingItemProps) {
@@ -216,7 +216,7 @@ export default function PendingItem({ item, onApprove, onReject, className }: Pe
                       size="sm"
                       onClick={handleApprove}
                       disabled={isProcessing}
-                      className="bg-green-600 hover:bg-green-700"
+                      className="bg-success text-success-foreground hover:bg-success/90"
                     >
                       <Check className="h-3 w-3 mr-1" />
                       Approve
@@ -230,7 +230,7 @@ export default function PendingItem({ item, onApprove, onReject, className }: Pe
                       size="sm"
                       onClick={() => setShowRejectDialog(true)}
                       disabled={isProcessing}
-                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      className="text-destructive hover:text-destructive hover:bg-destructive/10"
                     >
                       <X className="h-3 w-3 mr-1" />
                       Reject
