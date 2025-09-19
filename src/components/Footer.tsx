@@ -4,8 +4,8 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-6">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div className="flex items-center space-x-2">
-            <div className="h-6 w-6 rounded bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xs">EMR</span>
+            <div className="h-6 w-6 rounded overflow-hidden bg-muted flex items-center justify-center">
+              <img src="/image.png" alt="App logo" className="h-full w-full object-cover object-center" />
             </div>
             <span className="text-sm text-muted-foreground">Dual-Coding EMR Tool - NAMASTE ↔ ICD-11</span>
           </div>

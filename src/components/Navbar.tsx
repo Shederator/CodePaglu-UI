@@ -32,6 +32,7 @@ const navItems = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [logoError, setLogoError] = useState(false)
   const location = useLocation()
   const { theme, setTheme } = useTheme()
 
@@ -41,8 +42,17 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">EMR</span>
+            <div className="h-8 w-8 rounded-lg overflow-hidden bg-muted flex items-center justify-center">
+              {logoError ? (
+                <span className="text-foreground font-bold text-sm">EMR</span>
+              ) : (
+                <img
+                  src="/image.png"
+                  alt="App logo"
+                  className="h-full w-full object-cover object-center"
+                  onError={() => setLogoError(true)}
+                />
+              )}
             </div>
             <span className="font-semibold text-lg">Dual-Coding</span>
           </Link>

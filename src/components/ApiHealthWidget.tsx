@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { getApiHealth, type ApiHealth } from "@/lib/api"
 
@@ -78,7 +79,7 @@ function EcgLine({ status }: EcgProps) {
   )
 }
 
-export default function ApiHealthWidget() {
+export default function ApiHealthWidget({ className }: { className?: string }) {
   const [health, setHealth] = useState<ApiHealth | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -105,7 +106,7 @@ export default function ApiHealthWidget() {
   const dotClass = health?.status === "down" ? "bg-red-500" : "bg-emerald-500"
 
   return (
-    <Card className={`overflow-hidden bg-gradient-to-br ${bgClass}`}>
+    <Card className={cn(`overflow-hidden bg-gradient-to-br ${bgClass}`, className)}>
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center justify-between text-base">
           <span className="flex items-center gap-2">

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle, CardAction } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts"
-import { Database, GitBranch, Clock, Upload, RefreshCw, Send as Sync, FileText, AlertCircle } from "lucide-react"
+import { Database, GitBranch, Clock, Upload, RefreshCw, Send as Sync, FileText, AlertCircle, MoreHorizontal, CheckCircle, XCircle } from "lucide-react"
 import ApiHealthWidget from "@/components/ApiHealthWidget"
 import AnimatedKPI from "@/components/AnimatedKPI"
 import GraphCard from "@/components/GraphCard"
@@ -118,6 +120,31 @@ export default function Dashboard() {
       color: "text-secondary-foreground",
     },
   ]
+
+  const VISIBLE_UPLOADS = 5
+
+  const getInitials = (fullName: string) => {
+    return fullName
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((n) => n[0]!.toUpperCase())
+      .join("")
+  }
+
+  const formatDiagnosisCount = (count: number) => `${count} ${count === 1 ? "diagnosis" : "diagnoses"}`
+
+  const getStatusMeta = (status: string) => {
+    switch (status) {
+      case "success":
+        return { label: "Success", color: "text-emerald-600", bg: "bg-emerald-100 dark:bg-emerald-950/40", icon: CheckCircle }
+      case "pending":
+        return { label: "Pending", color: "text-amber-600", bg: "bg-amber-100 dark:bg-amber-950/40", icon: Clock }
+      case "error":
+      default:
+        return { label: "Error", color: "text-red-600", bg: "bg-red-100 dark:bg-red-950/40", icon: XCircle }
+    }
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -259,50 +286,89 @@ export default function Dashboard() {
         </div>
 
         {/* Bottom Row - Modern 3-up */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }}>
-            <ApiHealthWidget />
+            <ApiHealthWidget className="h-full" />
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.65 }}>
-            <Card className="hover:shadow-lg transition-shadow">
+            <Card className="hover:shadow-lg transition-shadow h-full flex flex-col overflow-hidden">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <FileText className="h-5 w-5" />
                   <span>Recent Uploads</span>
                 </CardTitle>
+                {mockRecentUploads.length > VISIBLE_UPLOADS && (
+                  <CardAction>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="sm" className="bg-transparent">
+                          More
+                          <Badge variant="secondary" className="ml-2">
+                            {mockRecentUploads.length - VISIBLE_UPLOADS}
+                          </Badge>
+                          <MoreHorizontal className="ml-1 h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-80">
+                        {mockRecentUploads.slice(VISIBLE_UPLOADS).map((upload) => {
+                          const meta = getStatusMeta(upload.status)
+                          const Icon = meta.icon
+                          return (
+                            <DropdownMenuItem key={upload.id} className="justify-between">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <Avatar className="size-7">
+                                  <AvatarFallback>{getInitials(upload.user)}</AvatarFallback>
+                                </Avatar>
+                                <div className="min-w-0">
+                                  <div className="text-sm font-medium truncate max-w-[10rem]">{upload.user}</div>
+                                  <div className="text-xs text-muted-foreground truncate">{formatDiagnosisCount(upload.diagnosisCount)}</div>
+                                </div>
+                              </div>
+                              <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${meta.bg} ${meta.color}`}>
+                                <Icon className="h-3.5 w-3.5" />
+                                {meta.label}
+                              </span>
+                            </DropdownMenuItem>
+                          )
+                        })}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </CardAction>
+                )}
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {mockRecentUploads.slice(0, 5).map((upload) => (
-                    <div key={upload.id} className="flex items-center justify-between">
-                      <div className="flex-1">
-                        <div className="text-sm font-medium">{upload.user}</div>
-                        <div className="text-xs text-muted-foreground">{upload.diagnosisCount} diagnoses</div>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Badge
-                          variant={
-                            upload.status === "success"
-                              ? "default"
-                              : upload.status === "pending"
-                                ? "secondary"
-                                : "destructive"
-                          }
-                          className="text-xs"
-                        >
-                          {upload.status}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))}
+              <CardContent className="flex-1 overflow-hidden">
+                <div className="h-full overflow-y-auto pr-1">
+                  <ul className="divide-y divide-border">
+                    {mockRecentUploads.slice(0, VISIBLE_UPLOADS).map((upload) => {
+                      const meta = getStatusMeta(upload.status)
+                      const Icon = meta.icon
+                      return (
+                        <li key={upload.id} className="flex items-center justify-between py-3 hover:bg-accent/40 rounded-md px-2 transition-colors">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <Avatar>
+                              <AvatarFallback>{getInitials(upload.user)}</AvatarFallback>
+                            </Avatar>
+                            <div className="min-w-0">
+                              <div className="text-sm font-medium truncate">{upload.user}</div>
+                              <div className="text-xs text-muted-foreground truncate">{formatDiagnosisCount(upload.diagnosisCount)}</div>
+                            </div>
+                          </div>
+                          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${meta.bg} ${meta.color}`}>
+                            <Icon className="h-4 w-4" />
+                            {meta.label}
+                          </span>
+                        </li>
+                      )
+                    })}
+                  </ul>
                 </div>
               </CardContent>
             </Card>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }}>
-            <Card className="hover:shadow-lg transition-shadow">
+            <Card className="hover:shadow-lg transition-shadow h-full">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <AlertCircle className="h-5 w-5" />
