@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Search, Shield, Zap, Globe, CheckCircle, Plus } from "lucide-react"
+import AbhaLoginModal from "@/components/AbhaLoginModal"
+import { useAppStore } from "@/store/useAppStore"
 
 const demoSteps = [
   { text: "shiro", delay: 0 },
@@ -25,6 +27,10 @@ export default function Landing() {
   const [showResult, setShowResult] = useState(false)
   const [showAdded, setShowAdded] = useState(false)
   const heroRef = useRef<HTMLElement | null>(null)
+  const [abhaOpenLocal, setAbhaOpenLocal] = useState(false)
+  const { user, setAuthModalOpen } = useAppStore()
+  const isAuthenticated = Boolean(user?.abhaId)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -130,12 +136,17 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
             >
-              <Link to="/dashboard">
-                <Button size="lg" className="text-lg px-8">
-                  Get Started
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
+              <Button
+                size="lg"
+                className="text-lg px-8"
+                onClick={() => {
+                  if (isAuthenticated) navigate("/dashboard")
+                  else setAuthModalOpen(true)
+                }}
+              >
+                Get Started
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
 
               <Link to="/search">
                 <Button variant="outline" size="lg" className="text-lg px-8 bg-transparent">
@@ -303,15 +314,22 @@ export default function Landing() {
             <p className="text-lg text-muted-foreground mb-8">
               Start using dual-coding EMR today and bridge the gap between traditional and modern medicine.
             </p>
-            <Link to="/dashboard">
-              <Button size="lg" className="text-lg px-8">
-                Get Started Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+            <Button
+              size="lg"
+              className="text-lg px-8"
+              onClick={() => {
+                if (isAuthenticated) navigate("/dashboard")
+                else setAuthModalOpen(true)
+              }}
+            >
+              Get Started Now
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
           </motion.div>
         </div>
       </section>
+      {/* Keep local modal for backwards compatibility; prefer global */}
+      <AbhaLoginModal open={abhaOpenLocal} onOpenChange={setAbhaOpenLocal} />
     </div>
   )
 }

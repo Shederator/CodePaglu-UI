@@ -51,6 +51,10 @@ interface AppState {
   user: MockUser
   setUser: (user: MockUser) => void
 
+  // Auth Modal
+  authModalOpen: boolean
+  setAuthModalOpen: (open: boolean) => void
+
   // Cache
   recentUploads: Array<{ id: string; timestamp: string; status: string }>
   addUpload: (upload: { id: string; timestamp: string; status: string }) => void
@@ -113,6 +117,10 @@ export const useAppStore = create<AppState>()(
         role: "clinician",
       },
       setUser: (user) => set({ user }),
+
+      // Auth Modal
+      authModalOpen: false,
+      setAuthModalOpen: (open) => set({ authModalOpen: open }),
 
       // Cache
       recentUploads: [],

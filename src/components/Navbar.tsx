@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link, useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import {
   Home,
@@ -16,8 +16,10 @@ import {
   Sun,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
+import { useAppStore } from "@/store/useAppStore"
 
 const navItems = [
   { path: "/", label: "Home", icon: Home },
@@ -35,6 +37,24 @@ export default function Navbar() {
   const [logoError, setLogoError] = useState(false)
   const location = useLocation()
   const { theme, setTheme } = useTheme()
+  const navigate = useNavigate()
+  const { user, setUser, setAuthModalOpen } = useAppStore()
+
+  const isAuthenticated = Boolean(user?.abhaId)
+
+  const getAvatarFallback = () => {
+    if (!user?.name) return "G"
+    const isDemo = user.id?.startsWith("demo-") || user.name.toLowerCase().includes("demo")
+    if (isDemo) return "G"
+    const parts = user.name.trim().split(/\s+/)
+    const letters = (parts[0]?.[0] || "").concat(parts[1]?.[0] || "")
+    return letters.toUpperCase() || "U"
+  }
+
+  const handleLogout = () => {
+    setUser({ id: "guest", name: "Guest", abhaId: "", role: "clinician" })
+    navigate("/")
+  }
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -64,7 +84,16 @@ export default function Navbar() {
               const isActive = location.pathname === item.path
 
               return (
-                <Link key={item.path} to={item.path}>
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={(e) => {
+                    if (!isAuthenticated && item.path !== "/") {
+                      e.preventDefault()
+                      setAuthModalOpen(true)
+                    }
+                  }}
+                >
                   <Button
                     variant={isActive ? "secondary" : "ghost"}
                     size="sm"
@@ -83,6 +112,18 @@ export default function Navbar() {
                 </Link>
               )
             })}
+            {isAuthenticated && (
+              <>
+                <div className="h-8 w-8 rounded-full overflow-hidden flex items-center justify-center border ml-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarFallback>{getAvatarFallback()}</AvatarFallback>
+                  </Avatar>
+                </div>
+                <Button variant="ghost" size="sm" onClick={handleLogout} className="ml-1">
+                  Logout
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Theme Toggle & Mobile Menu */}
@@ -119,7 +160,18 @@ export default function Navbar() {
                 const isActive = location.pathname === item.path
 
                 return (
-                  <Link key={item.path} to={item.path} onClick={() => setIsOpen(false)}>
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={(e) => {
+                      if (!isAuthenticated && item.path !== "/") {
+                        e.preventDefault()
+                        setAuthModalOpen(true)
+                      } else {
+                        setIsOpen(false)
+                      }
+                    }}
+                  >
                     <Button variant={isActive ? "secondary" : "ghost"} className="w-full justify-start space-x-2">
                       <Icon className="h-4 w-4" />
                       <span>{item.label}</span>
@@ -127,6 +179,24 @@ export default function Navbar() {
                   </Link>
                 )
               })}
+              {isAuthenticated && (
+                <>
+                  <div className="col-span-2 flex items-center gap-2 px-2">
+                    <div className="h-8 w-8 rounded-full overflow-hidden flex items-center justify-center border">
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback>{getAvatarFallback()}</AvatarFallback>
+                      </Avatar>
+                    </div>
+                    <div className="text-sm">
+                      <div className="font-medium leading-none">{user.name}</div>
+                      <div className="text-xs text-muted-foreground">{user.abhaId}</div>
+                    </div>
+                  </div>
+                  <Button variant="ghost" className="w-full justify-start space-x-2 col-span-2" onClick={() => { setIsOpen(false); handleLogout() }}>
+                    Logout
+                  </Button>
+                </>
+              )}
             </div>
           </motion.div>
         )}

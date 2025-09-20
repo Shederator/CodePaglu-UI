@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom"
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom"
+import { useEffect } from "react"
 import { AnimatePresence } from "framer-motion"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
@@ -13,10 +14,24 @@ import Pending from "@/pages/Pending"
 import Audit from "@/pages/Audit"
 import Settings from "@/pages/Settings"
 import NotFound from "@/pages/NotFound"
+import AbhaLoginModal from "@/components/AbhaLoginModal"
+import { useAppStore } from "@/store/useAppStore"
 
 function AppShell() {
   const location = useLocation()
   const isLanding = location.pathname === "/"
+  const { user, authModalOpen, setAuthModalOpen } = useAppStore()
+  const isAuthenticated = Boolean(user?.abhaId)
+
+  function RequireAuth({ children }: { children: React.ReactElement }) {
+    useEffect(() => {
+      if (!isAuthenticated) {
+        setAuthModalOpen(true)
+      }
+    }, [isAuthenticated, setAuthModalOpen])
+    if (isAuthenticated) return children
+    return <Navigate to="/" replace />
+  }
 
   return (
     <div className="min-h-screen bg-background flex flex-col relative">
@@ -34,13 +49,13 @@ function AppShell() {
         <AnimatePresence mode="wait">
           <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/search" element={<Search />} />
-            <Route path="/problems" element={<ProblemList />} />
-            <Route path="/upload" element={<Upload />} />
-            <Route path="/pending" element={<Pending />} />
-            <Route path="/audit" element={<Audit />} />
-            <Route path="/settings" element={<Settings />} />
+            <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
+            <Route path="/search" element={<RequireAuth><Search /></RequireAuth>} />
+            <Route path="/problems" element={<RequireAuth><ProblemList /></RequireAuth>} />
+            <Route path="/upload" element={<RequireAuth><Upload /></RequireAuth>} />
+            <Route path="/pending" element={<RequireAuth><Pending /></RequireAuth>} />
+            <Route path="/audit" element={<RequireAuth><Audit /></RequireAuth>} />
+            <Route path="/settings" element={<RequireAuth><Settings /></RequireAuth>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>
@@ -48,6 +63,8 @@ function AppShell() {
       <div className="relative z-10">
         <Footer />
       </div>
+      {/* Global Auth Modal */}
+      <AbhaLoginModal open={authModalOpen} onOpenChange={setAuthModalOpen} />
     </div>
   )
 }
