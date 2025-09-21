@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Concept {
+  id            String   @id @default(cuid())
+  system        String
+  code          String
+  display       String
+  synonyms      Json?
+  language      String?
+  transliteration String?
+  mappings      Json?
+  sourceRaw     Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([system, code], name: "system_code")
+  @@map("concepts")
+}
+
+model IngestLog {
+  id        String   @id @default(cuid())
+  timestamp DateTime @default(now())
+  counts    Json
+  hapiCodeSystemUrl String?
+  hapiCodeSystemId  String?
+  hapiConceptMapUrl String?
+  hapiConceptMapId  String?
+  action    String   @default("terminology_upload")
+  fileSize  Int?
+  filename  String?
+  uploader  String?
+
+  @@map("ingest_logs")
+}
+
+model ConceptMapCandidate {
+  id             String   @id @default(cuid())
+  sourceSystem   String   @map("source_system")
+  sourceCode     String   @map("source_code")
+  sourceDisplay  String   @map("source_display")
+  targetSystem   String   @map("target_system")
+  targetCode     String?  @map("target_code")
+  targetDisplay  String?  @map("target_display")
+  score          Decimal  @db.Decimal(5, 4)
+  method         String?
+  status         String   @default("candidate")
+  reviewer       String?
+  reviewedAt     DateTime? @map("reviewed_at")
+  metadata       Json?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @default(now()) @map("updated_at")
+
+  @@index([sourceSystem, sourceCode], name: "idx_cmc_source")
+  @@index([status, score(sort: Desc)], name: "idx_cmc_status_score")
+  @@map("concept_map_candidates")
+}
+
+model ConceptMapApproved {
+  id            String   @id @default(cuid())
+  conceptmapId  String?  @map("conceptmap_id")
+  sourceSystem  String   @map("source_system")
+  sourceCode    String   @map("source_code")
+  sourceDisplay String   @map("source_display")
+  targetSystem  String   @map("target_system")
+  targetCode    String   @map("target_code")
+  targetDisplay String   @map("target_display")
+  equivalence   String
+  provenance    Json?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@index([sourceSystem, sourceCode], name: "idx_cma_source")
+  @@map("concept_map_approved")
+}

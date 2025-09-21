@@ -1,0 +1,9 @@
+﻿{
+  "resourceType": "Parameters",
+  "parameter": [
+    { "name": "url", "valueUri": "http://localhost:8080/fhir/ConceptMap/NAMASTE-to-ICD-v1" },
+    { "name": "code", "valueCode": "NAMASTE001" },
+    { "name": "system", "valueUri": "http://localhost:8080/fhir/CodeSystem/NAMASTE" },
+    { "name": "targetsystem", "valueUri": "http://id.who.int/icd/release/11/mms" }
+  ]
+}

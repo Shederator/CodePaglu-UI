@@ -1,0 +1,7 @@
+﻿{
+  "resourceType": "CodeSystem",
+  "id": "NAMASTE",
+  "url": "http://localhost:8080/fhir/CodeSystem/NAMASTE",
+  "status": "active",
+  "content": "not-present"
+}

@@ -1,0 +1,6 @@
+code,display,synonyms,language,transliteration,mappings
+"NAMASTE001","Namaste Greeting","Hello,Hi,Greetings","en","namaste","[{\"target\":\"hello\",\"relationship\":\"related\",\"display\":\"Hello\"}]"
+"NAMASTE002","Namaste with Respect","Respectful Greeting,Honor","en","namaste with respect","[{\"target\":\"respect\",\"relationship\":\"related\",\"display\":\"Respect\"}]"
+"NAMASTE003","Namaste in Hindi","नमस्ते","hi","namaste","[{\"target\":\"hindi_greeting\",\"relationship\":\"equivalent\",\"display\":\"Hindi Greeting\"}]"
+"NAMASTE004","Namaste with Bowing","Bowing Greeting,Prostration","en","namaste with bowing","[{\"target\":\"bowing\",\"relationship\":\"related\",\"display\":\"Bowing\"}]"
+"NAMASTE005","Namaste in Sanskrit","नमस्ते","sa","namaste","[{\"target\":\"sanskrit_greeting\",\"relationship\":\"equivalent\",\"display\":\"Sanskrit Greeting\"}]"

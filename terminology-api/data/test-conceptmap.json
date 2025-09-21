@@ -1,0 +1,25 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "NAMASTE-to-ICD-v1",
+  "url": "http://localhost:8080/fhir/ConceptMap/NAMASTE-to-ICD-v1",
+  "status": "active",
+  "group": [
+    {
+      "source": "http://localhost:8080/fhir/CodeSystem/NAMASTE",
+      "target": "http://id.who.int/icd/release/11/mms",
+      "element": [
+        {
+          "code": "NAMASTE001",
+          "display": "Namaste Greeting",
+          "target": [
+            {
+              "code": "XM1AB2",
+              "display": "ICD-11 equivalent",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

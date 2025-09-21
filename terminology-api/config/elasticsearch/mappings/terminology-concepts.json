@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "autocomplete_search": { "type": "custom", "tokenizer": "keyword", "filter": ["lowercase", "trim"] },
+        "autocomplete_index": { "type": "custom", "tokenizer": "keyword", "filter": ["lowercase", "trim", "autocomplete_filter"] }
+      },
+      "filter": { "autocomplete_filter": { "type": "edge_ngram", "min_gram": 1, "max_gram": 20 } }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "system": { "type": "keyword" },
+      "code": { "type": "keyword" },
+      "display": {
+        "type": "text",
+        "analyzer": "standard",
+        "fields": {
+          "autocomplete": { "type": "text", "analyzer": "autocomplete_index", "search_analyzer": "autocomplete_search" },
+          "keyword": { "type": "keyword" }
+        }
+      },
+      "synonyms": {
+        "type": "text",
+        "analyzer": "standard",
+        "fields": {
+          "autocomplete": { "type": "text", "analyzer": "autocomplete_index", "search_analyzer": "autocomplete_search" }
+        }
+      },
+      "transliteration": {
+        "type": "text",
+        "analyzer": "standard",
+        "fields": {
+          "autocomplete": { "type": "text", "analyzer": "autocomplete_index", "search_analyzer": "autocomplete_search" }
+        }
+      },
+      "language": { "type": "keyword" },
+      "mappings": {
+        "type": "nested",
+        "properties": {
+          "code": { "type": "keyword" },
+          "display": { "type": "text" },
+          "equivalence": { "type": "keyword" }
+        }
+      },
+      "sourceRaw": { "type": "object", "enabled": false },
+      "createdAt": { "type": "date" },
+      "updatedAt": { "type": "date" }
+    }
+  }
+}
