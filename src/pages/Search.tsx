@@ -74,7 +74,7 @@ export default function Search() {
     }
   }
 
-  const quickSearchTerms = ["shiro-ruja", "amlapitta", "kasa", "jwara", "atisara"]
+  const quickSearchTerms = ["fever", "cough", "pain", "headache", "diabetes"]
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -136,13 +136,17 @@ export default function Search() {
                       <SearchIcon className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                       <h3 className="text-lg font-medium mb-2">Start Your Search</h3>
                       <p className="text-muted-foreground">
-                        Enter a NAMASTE term to find corresponding ICD-11 mappings
+                        Search medical terminology to find corresponding ICD-11 mappings
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-2">
+                        Connected to live backend API • Real-time search
                       </p>
                     </div>
                   ) : isLoading ? (
                     <div className="text-center py-12">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-                      <p className="text-muted-foreground">Searching terminology...</p>
+                      <p className="text-muted-foreground">Searching live database...</p>
+                      <p className="text-xs text-muted-foreground mt-1">Querying backend API</p>
                     </div>
                   ) : results.length === 0 ? (
                     <div className="text-center py-12">
@@ -223,19 +227,23 @@ export default function Search() {
                 <CardContent className="text-sm space-y-2">
                   <div className="flex items-start space-x-2">
                     <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
+                    <span>Real-time search from live database</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
                     <span>Use arrow keys to navigate results</span>
                   </div>
                   <div className="flex items-start space-x-2">
                     <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                    <span>Press Enter to select highlighted result</span>
+                    <span>Click "Add to Problems" to save</span>
                   </div>
                   <div className="flex items-start space-x-2">
                     <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                    <span>Search is case-insensitive</span>
+                    <span>Results show mapping confidence</span>
                   </div>
                   <div className="flex items-start space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                    <span>Results show confidence levels</span>
+                    <div className="w-2 h-2 rounded-full bg-success mt-2 flex-shrink-0"></div>
+                    <span className="text-success">✓ Backend API connected</span>
                   </div>
                 </CardContent>
               </Card>

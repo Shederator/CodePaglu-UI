@@ -10,8 +10,7 @@ import { Database, GitBranch, Clock, Upload, RefreshCw, Send as Sync, FileText, 
 import ApiHealthWidget from "@/components/ApiHealthWidget"
 import AnimatedKPI from "@/components/AnimatedKPI"
 import GraphCard from "@/components/GraphCard"
-import { getAdminStatus, triggerWhoSync, triggerNamasteIngest } from "@/lib/api"
-import { mockMorbidityTrends, mockMappingQualityTrend, mockRecentUploads } from "@/lib/mock-data"
+import { getAdminStatus, triggerWhoSync, triggerDataIngest, getRecentUploads, getMorbidityTrends, getMappingQualityTrend, type RecentUpload, type ChartDataPoint, type MappingQualityData } from "@/lib/api"
 import { useToast } from "@/hooks/use-toast"
 
 interface AdminStatus {
@@ -25,6 +24,9 @@ interface AdminStatus {
 
 export default function Dashboard() {
   const [status, setStatus] = useState<AdminStatus | null>(null)
+  const [recentUploads, setRecentUploads] = useState<RecentUpload[]>([])
+  const [morbidityTrends, setMorbidityTrends] = useState<ChartDataPoint[]>([])
+  const [mappingQualityTrend, setMappingQualityTrend] = useState<MappingQualityData[]>([])
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState({ who: false, namaste: false })
   const { toast } = useToast()
@@ -35,8 +37,30 @@ export default function Dashboard() {
 
   const loadDashboardData = async () => {
     try {
-      const adminStatus = await getAdminStatus()
-      setStatus(adminStatus)
+      // Load all dashboard data in parallel
+      const [adminStatus, uploads, trends, qualityTrend] = await Promise.allSettled([
+        getAdminStatus(),
+        getRecentUploads(10),
+        getMorbidityTrends(15),
+        getMappingQualityTrend(15)
+      ])
+      
+      if (adminStatus.status === 'fulfilled') {
+        setStatus(adminStatus.value)
+      }
+      
+      if (uploads.status === 'fulfilled') {
+        setRecentUploads(uploads.value)
+      }
+      
+      if (trends.status === 'fulfilled') {
+        setMorbidityTrends(trends.value)
+      }
+      
+      if (qualityTrend.status === 'fulfilled') {
+        setMappingQualityTrend(qualityTrend.value)
+      }
+      
     } catch (error) {
       toast({
         title: "Error loading dashboard",
@@ -69,25 +93,50 @@ export default function Dashboard() {
     }
   }
 
-  const handleNamasteIngest = async () => {
-    setSyncing((prev) => ({ ...prev, namaste: true }))
-    try {
-      await triggerNamasteIngest()
-      toast({
-        title: "NAMASTE Ingest Started",
-        description: "NAMASTE terminology ingest has been initiated",
-      })
-      // Refresh data after ingest
-      setTimeout(loadDashboardData, 1500)
-    } catch (error) {
-      toast({
-        title: "Ingest Failed",
-        description: "Failed to start NAMASTE ingest",
-        variant: "destructive",
-      })
-    } finally {
-      setSyncing((prev) => ({ ...prev, namaste: false }))
+  const handleDataIngest = async () => {
+    // Create a file input element
+    const fileInput = document.createElement('input')
+    fileInput.type = 'file'
+    fileInput.accept = '.csv'
+    fileInput.style.display = 'none'
+    
+    fileInput.onchange = async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0]
+      if (!file) return
+      
+      if (!file.name.toLowerCase().endsWith('.csv')) {
+        toast({
+          title: "Invalid File Type",
+          description: "Please select a CSV file",
+          variant: "destructive",
+        })
+        return
+      }
+      
+      setSyncing((prev) => ({ ...prev, namaste: true }))
+      try {
+        await triggerDataIngest(file)
+        toast({
+          title: "Data Ingest Started",
+          description: `Successfully ingested ${file.name}`,
+        })
+        // Refresh data after ingest
+        setTimeout(loadDashboardData, 1500)
+      } catch (error) {
+        toast({
+          title: "Ingest Failed",
+          description: "Failed to ingest data file",
+          variant: "destructive",
+        })
+      } finally {
+        setSyncing((prev) => ({ ...prev, namaste: false }))
+      }
     }
+    
+    // Trigger file selection
+    document.body.appendChild(fileInput)
+    fileInput.click()
+    document.body.removeChild(fileInput)
   }
 
   const kpiCards = [
@@ -168,12 +217,12 @@ export default function Dashboard() {
             </Button>
             <Button
               variant="outline"
-              onClick={handleNamasteIngest}
+              onClick={handleDataIngest}
               disabled={syncing.namaste}
               className="flex items-center space-x-2 bg-transparent"
             >
               <RefreshCw className={`h-4 w-4 ${syncing.namaste ? "animate-spin" : ""}`} />
-              <span>NAMASTE Ingest</span>
+              <span>Ingest Data</span>
             </Button>
           </div>
         </div>
@@ -224,7 +273,7 @@ export default function Dashboard() {
               ]}
             >
               <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={mockMorbidityTrends}>
+                <LineChart data={morbidityTrends}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="date" tickFormatter={(value) => new Date(value).toLocaleDateString()} />
                   <YAxis />
@@ -252,7 +301,7 @@ export default function Dashboard() {
           >
             <GraphCard title="Mapping Quality Trend">
               <ResponsiveContainer width="100%" height={300}>
-                <AreaChart data={mockMappingQualityTrend} stackOffset="expand">
+                <AreaChart data={mappingQualityTrend} stackOffset="expand">
                   <defs>
                     <linearGradient id="gradEquivalent" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#22c55e" stopOpacity={0.35} />
@@ -298,20 +347,20 @@ export default function Dashboard() {
                   <FileText className="h-5 w-5" />
                   <span>Recent Uploads</span>
                 </CardTitle>
-                {mockRecentUploads.length > VISIBLE_UPLOADS && (
+                {recentUploads.length > VISIBLE_UPLOADS && (
                   <CardAction>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" size="sm" className="bg-transparent">
                           More
                           <Badge variant="secondary" className="ml-2">
-                            {mockRecentUploads.length - VISIBLE_UPLOADS}
+                            {recentUploads.length - VISIBLE_UPLOADS}
                           </Badge>
                           <MoreHorizontal className="ml-1 h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-80">
-                        {mockRecentUploads.slice(VISIBLE_UPLOADS).map((upload) => {
+                        {recentUploads.slice(VISIBLE_UPLOADS).map((upload) => {
                           const meta = getStatusMeta(upload.status)
                           const Icon = meta.icon
                           return (
@@ -340,7 +389,7 @@ export default function Dashboard() {
               <CardContent className="flex-1 overflow-hidden">
                 <div className="h-full overflow-y-auto pr-1">
                   <ul className="divide-y divide-border">
-                    {mockRecentUploads.slice(0, VISIBLE_UPLOADS).map((upload) => {
+                    {recentUploads.slice(0, VISIBLE_UPLOADS).map((upload) => {
                       const meta = getStatusMeta(upload.status)
                       const Icon = meta.icon
                       return (
